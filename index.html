@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;600;700&family=Raleway:wght@200;300;400;500&family=Alex+Brush&family=Italianno&family=Dancing+Script:wght@400;600&display=block" rel="stylesheet">
   <link rel="preload" href="Bastliga%20One.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=1.7.3">
+  <link rel="stylesheet" href="css/style.css?v=1.7.4">
 </head>
 <body class="is-locked">
 
@@ -489,6 +489,13 @@
     <div class="contact-details reveal">
       <p><span class="label">EMAIL</span> sondynasty@msangambe.com</p>
       <p><span class="label">CONTACT</span> 0713266771 &nbsp;&middot;&nbsp; Pretoria, South Africa</p>
+    </div>
+
+    <!-- PRIVATE EPK ACCESS REQUEST GATE -->
+    <div class="epk-gate-wrap reveal">
+      <span class="label epk-gate-eyebrow">FOR LABELS, BOOKING AGENTS, AGENCIES &amp; MEDIA</span>
+      <p class="epk-gate-copy">Msangambe Sigudla’s official Electronic Press Kit is reserved for private industry distribution.</p>
+      <button type="button" class="epk-gate-btn" id="open-epk-request-btn">REQUEST EPK ACCESS &rarr;</button>
     </div>
 
     <!-- Back to Home CTA -->
@@ -1230,8 +1237,73 @@
     </div>
   </div>
 
+  <!-- PRIVATE EPK ACCESS REQUEST GLASSMORPHIC MODAL -->
+  <div id="epk-request-modal" class="epk-modal-overlay is-hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="epk-modal-title">
+    <div class="epk-modal-backdrop" id="epk-modal-backdrop"></div>
+    <div class="epk-modal-card">
+      <button type="button" class="epk-modal-close" id="epk-modal-close-btn" aria-label="Close EPK Request Dialog">
+        <span></span><span></span>
+      </button>
+
+      <div class="epk-modal-head">
+        <img src="assets/press/Msangambe_Dragon_Crest_Dark_Transparent.png" alt="Msangambe Crest" class="epk-modal-crest">
+        <span class="label epk-modal-eyebrow">( PRIVATE PRESS DOSSIER )</span>
+        <h3 class="epk-modal-title" id="epk-modal-title">Request EPK Access</h3>
+        <p class="epk-modal-sub">Submit your details below. Verified labels, booking agents, agencies, and press receive direct private access.</p>
+      </div>
+
+      <form id="epk-request-form" class="epk-modal-form">
+        <div class="epk-form-grid">
+          <div class="epk-field">
+            <label for="epk-req-name">Full Name *</label>
+            <input type="text" id="epk-req-name" name="name" placeholder="Your full name" required autocomplete="name">
+          </div>
+          <div class="epk-field">
+            <label for="epk-req-org">Label / Organization *</label>
+            <input type="text" id="epk-req-org" name="organization" placeholder="Record label, agency, brand, or media" required autocomplete="organization">
+          </div>
+        </div>
+
+        <div class="epk-form-grid">
+          <div class="epk-field">
+            <label for="epk-req-role">Enquiry Category *</label>
+            <select id="epk-req-role" name="role" required>
+              <option value="Record Label / A&R">Record Label / A&amp;R</option>
+              <option value="Live Events / Festival Booking">Live Events / Festival Booking</option>
+              <option value="Modelling / Talent Agency">Modelling / Talent Agency</option>
+              <option value="Art Gallery / Cultural Space">Art Gallery / Cultural Space</option>
+              <option value="Streetwear / Fashion Brand">Streetwear / Fashion Brand</option>
+              <option value="Press / Media Feature">Press / Media Feature</option>
+              <option value="Collaboration / Other">Collaboration / Other</option>
+            </select>
+          </div>
+          <div class="epk-field">
+            <label for="epk-req-email">Work Email *</label>
+            <input type="email" id="epk-req-email" name="email" placeholder="name@organization.com" required autocomplete="email">
+          </div>
+        </div>
+
+        <div class="epk-field">
+          <label for="epk-req-note">Brief Note (Optional)</label>
+          <textarea id="epk-req-note" name="note" rows="3" placeholder="Share booking dates, collaboration scope, or project context..."></textarea>
+        </div>
+
+        <p class="epk-form-error is-hidden" id="epk-req-error"></p>
+
+        <button type="submit" class="epk-submit-btn" id="epk-req-submit-btn">SUBMIT ACCESS REQUEST</button>
+      </form>
+
+      <div id="epk-request-success" class="epk-modal-success is-hidden">
+        <span class="label epk-modal-eyebrow">TRANSMISSION SECURED</span>
+        <h4>Access Request Received</h4>
+        <p>Your request for Msangambe Sigudla’s official Electronic Press Kit has been routed directly to Dynasty World (info@msangambe.com). Approved requests receive private EPK access directly.</p>
+        <button type="button" class="epk-submit-btn" id="epk-success-close-btn">RETURN TO SITE</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="js/main.js?v=1.7.3"></script>
+  <script src="js/main.js?v=1.7.4"></script>
 </body>
 </html>

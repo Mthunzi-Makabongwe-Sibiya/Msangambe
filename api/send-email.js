@@ -26,17 +26,23 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
-  const { name, surname, number, email, message } = req.body || {};
+  const { type, name, surname, number, email, message, organization, role } = req.body || {};
 
-  if (!name || !surname || !number || !email) {
+  const isEpkRequest = type === 'epk_request';
+
+  if (isEpkRequest) {
+    if (!name || !organization || !email) {
+      return res.status(400).json({ error: 'Name, organization, and email are required for EPK access requests.' });
+    }
+  } else if (!name || !surname || !number || !email) {
     return res.status(400).json({ error: 'Required fields are missing.' });
   }
 
   // Fallback recipient if domain/emails are unverified in Resend sandbox
   const defaultTestingEmail = 'info@msangambe.com';
   
-  // Admin email to notify
-  const adminRecipients = ['sondynasty@msangambe.com'];
+  // Admin email to notify (EPK requests route directly to primary info@msangambe.com)
+  const adminRecipients = isEpkRequest ? ['info@msangambe.com'] : ['sondynasty@msangambe.com'];
 
   // Common Header/Style Block with White, Silver & Charcoal theme (Look One)
   const emailStyleAndHead = `<head>
@@ -211,24 +217,41 @@ ${emailStyleAndHead}
                 </tr>
               </table>
 
-              <div class="title">New Signal Received</div>
+              <div class="title">${isEpkRequest ? 'Private EPK Access Request' : 'New Signal Received'}</div>
               
               <div class="row">
                 <div class="label">From</div>
-                <div class="value">${name} ${surname}</div>
+                <div class="value">${isEpkRequest ? name : `${name} ${surname}`}</div>
               </div>
+              ${isEpkRequest ? `
+              <div class="row">
+                <div class="label">Label / Organization</div>
+                <div class="value">${organization}</div>
+              </div>
+              <div class="row">
+                <div class="label">Enquiry Category</div>
+                <div class="value">${role || 'Industry / Press'}</div>
+              </div>` : `
               <div class="row">
                 <div class="label">Contact Number</div>
                 <div class="value">${number}</div>
-              </div>
+              </div>`}
               <div class="row">
                 <div class="label">Email Address</div>
                 <div class="value">${email}</div>
               </div>
               <div class="row">
-                <div class="label">Transmission Message</div>
+                <div class="label">${isEpkRequest ? 'Request Note' : 'Transmission Message'}</div>
                 <div class="message-box">${message || 'No additional comment provided.'}</div>
               </div>
+              ${isEpkRequest ? `
+              <div class="row" style="margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(192,192,192,0.25);">
+                <div class="label">Private EPK Reference (For Approval Reply)</div>
+                <div class="value" style="font-size: 12px; color: #555555;">
+                  Web EPK: <a href="https://msangambe.com/epk" style="color: #1C1C1C;">https://msangambe.com/epk</a><br>
+                  PDF EPK: <a href="https://msangambe.com/assets/press/Msangambe_Sigudla_Son_Dynasty_EPK_2026.pdf" style="color: #1C1C1C;">Download Official Landscape PDF</a>
+                </div>
+              </div>` : ''}
               
               <div class="footer">Automated System Transmission · msangambe.com</div>
             </td>
@@ -281,19 +304,30 @@ ${emailStyleAndHead}
               
               <div class="greeting">
                 Greetings ${name},<br><br>
-                Your signal has been received and secured in Dynasty World. Msangambe "Son Dynasty" Sigudla has been notified of your transmission and will connect with you shortly.
+                ${isEpkRequest
+                  ? 'Your request for private access to Msangambe Sigudla’s (Son Dynasty) official Electronic Press Kit has been received. Our team will verify your enquiry and share private EPK access directly.'
+                  : 'Your signal has been received and secured in Dynasty World. Msangambe "Son Dynasty" Sigudla has been notified of your transmission and will connect with you shortly.'}
               </div>
 
-              <div class="details-title">Transmission Reference Details</div>
+              <div class="details-title">${isEpkRequest ? 'EPK Request Reference Details' : 'Transmission Reference Details'}</div>
               
               <div class="horizontal-row">
                 <span class="horizontal-label">Reference Name:</span>
-                <span class="horizontal-value">${name} ${surname}</span>
+                <span class="horizontal-value">${isEpkRequest ? name : `${name} ${surname}`}</span>
               </div>
+              ${isEpkRequest ? `
+              <div class="horizontal-row">
+                <span class="horizontal-label">Organization:</span>
+                <span class="horizontal-value">${organization}</span>
+              </div>
+              <div class="horizontal-row">
+                <span class="horizontal-label">Category:</span>
+                <span class="horizontal-value">${role || 'Industry / Press'}</span>
+              </div>` : `
               <div class="horizontal-row">
                 <span class="horizontal-label">Contact Number:</span>
                 <span class="horizontal-value">${number}</span>
-              </div>
+              </div>`}
               <div class="horizontal-row">
                 <span class="horizontal-label">Email Address:</span>
                 <span class="horizontal-value">${email}</span>
@@ -372,11 +406,18 @@ ${emailStyleAndHead}
   try {
     const fromSender = 'Dynasty World <info@msangambe.com>';
 
+    const adminSubject = isEpkRequest
+      ? `[EPK ACCESS REQUEST] ${name} · ${organization}`
+      : `[TRANSMISSION] New Inquiry: ${name} ${surname}`;
+    const userSubject = isEpkRequest
+      ? `EPK Access Request Received · Dynasty World`
+      : `Transmission Secured · Dynasty World`;
+
     // First, send the Admin notification
     let adminRes = await sendEmail(
       fromSender,
       adminRecipients,
-      `[TRANSMISSION] New Inquiry: ${name} ${surname}`,
+      adminSubject,
       adminHtml
     );
 
@@ -389,7 +430,7 @@ ${emailStyleAndHead}
       adminRes = await sendEmail(
         fromSender,
         [defaultTestingEmail],
-        `[FALLBACK ADMIN] Inquiry: ${name} ${surname} (originally to admin)`,
+        `[FALLBACK ADMIN] ${adminSubject}`,
         adminHtml
       );
     }
@@ -398,7 +439,7 @@ ${emailStyleAndHead}
     let userRes = await sendEmail(
       fromSender,
       [email],
-      `Transmission Secured · Dynasty World`,
+      userSubject,
       userHtml
     );
 

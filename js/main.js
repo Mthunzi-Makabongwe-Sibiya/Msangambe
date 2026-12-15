@@ -210,7 +210,8 @@ window.addEventListener('resize', () => {
         let currentLerp = 0.18;
         const lightboxActive = document.querySelector('.lightbox-modal:not(.is-hidden)') || 
                                document.querySelector('.cart-drawer.is-active') || 
-                               document.querySelector('.coming-soon-modal.is-active');
+                               document.querySelector('.coming-soon-modal.is-active') ||
+                               document.querySelector('.epk-modal-overlay.is-active');
         if (lightboxActive) {
           currentLerp = 0.40;
         }
@@ -2129,9 +2130,10 @@ window.addEventListener('resize', () => {
       e.preventDefault();
       isWaitingForReturnStart = true;
 
-      // Close lightboxes, cart drawers, and coming-soon modals if open
+      // Close lightboxes, cart drawers, and modals if open
       if (window.closeLightbox) window.closeLightbox();
       if (window.closeCartDrawer) window.closeCartDrawer();
+      if (window.closeEpkRequestModal) window.closeEpkRequestModal();
       const comingSoonModal = document.getElementById('coming-soon-modal');
       if (comingSoonModal) {
         comingSoonModal.classList.remove('is-active');
@@ -3427,4 +3429,119 @@ window.addEventListener('resize', () => {
 
 })();
 
-// v1.7.3 - SEO and WebGL Optimizations
+// v1.7.4 - Private EPK Access Request Glassmorphic Modal
+(function initEpkRequestModal() {
+  const openBtn = document.getElementById('open-epk-request-btn');
+  const modal = document.getElementById('epk-request-modal');
+  const backdrop = document.getElementById('epk-modal-backdrop');
+  const closeBtn = document.getElementById('epk-modal-close-btn');
+  const successCloseBtn = document.getElementById('epk-success-close-btn');
+  const form = document.getElementById('epk-request-form');
+  const successBox = document.getElementById('epk-request-success');
+  const errorBox = document.getElementById('epk-req-error');
+  const submitBtn = document.getElementById('epk-req-submit-btn');
+
+  if (!openBtn || !modal || !form) return;
+
+  function openModal() {
+    form.classList.remove('is-hidden');
+    if (successBox) successBox.classList.add('is-hidden');
+    if (errorBox) {
+      errorBox.classList.add('is-hidden');
+      errorBox.textContent = '';
+    }
+    modal.classList.remove('is-hidden');
+    modal.setAttribute('aria-hidden', 'false');
+    void modal.offsetHeight;
+    modal.classList.add('is-active');
+    document.body.classList.add('is-locked-modal');
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('is-locked-modal');
+    setTimeout(() => {
+      if (!modal.classList.contains('is-active')) {
+        modal.classList.add('is-hidden');
+      }
+    }, 360);
+  }
+
+  window.closeEpkRequestModal = closeModal;
+
+  openBtn.addEventListener('click', openModal);
+  if (backdrop) backdrop.addEventListener('click', closeModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (successCloseBtn) successCloseBtn.addEventListener('click', closeModal);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-active')) {
+      closeModal();
+    }
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (errorBox) {
+      errorBox.classList.add('is-hidden');
+      errorBox.textContent = '';
+    }
+
+    const name = (document.getElementById('epk-req-name')?.value || '').trim();
+    const organization = (document.getElementById('epk-req-org')?.value || '').trim();
+    const role = (document.getElementById('epk-req-role')?.value || '').trim();
+    const email = (document.getElementById('epk-req-email')?.value || '').trim();
+    const note = (document.getElementById('epk-req-note')?.value || '').trim();
+
+    if (!name || !organization || !email) {
+      if (errorBox) {
+        errorBox.textContent = 'Please complete your name, organization, and email address.';
+        errorBox.classList.remove('is-hidden');
+      }
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'TRANSMITTING REQUEST...';
+    }
+
+    try {
+      const res = await fetch('/api/send-email', {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          type: 'epk_request',
+          name,
+          organization,
+          role,
+          email,
+          message: note
+        })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) {
+        form.reset();
+        form.classList.add('is-hidden');
+        if (successBox) successBox.classList.remove('is-hidden');
+      } else {
+        throw new Error(data.error || 'Unable to submit request right now.');
+      }
+    } catch (err) {
+      if (errorBox) {
+        errorBox.textContent = err.message || 'Connection error. Please email info@msangambe.com directly.';
+        errorBox.classList.remove('is-hidden');
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'SUBMIT ACCESS REQUEST';
+      }
+    }
+  });
+})();
