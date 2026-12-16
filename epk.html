@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <!-- Private VIP EPK: Unlisted & Excluded from Search Engines -->
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Official 2026 Press EPK — Son Dynasty (Msangambe Sigudla). South Africa. Music, Songwriting, Performing, Production & DJing.">
+  <meta name="description" content="Official Electronic Press Kit — Son Dynasty (Msangambe Sigudla). South Africa. Music, Songwriting, Performing, Production & DJing.">
   <title>EPK · Son Dynasty (Msangambe Sigudla)</title>
 
   <link rel="icon" type="image/png" href="FAVICON-LOGO_NOBG-removebg-preview.png">
@@ -14,29 +15,33 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600;700&family=Raleway:wght@200;300;400;500;600&display=block" rel="stylesheet">
 
   <style>
+    /* ═══════════════════════════════════════════════════════════
+       DYNASTY WORLD — OFFICIAL EPK DESIGN SYSTEM
+       100% Congruent with msangambe.com (Light Luxury Minimalist)
+       4-Page Breathable 16:9 Landscape Architecture
+       ═══════════════════════════════════════════════════════════ */
     @font-face {
       font-family: 'Bastliga One';
-      src: url('Bastliga One.ttf') format('truetype'),
-           url('Bastliga One.otf') format('opentype');
+      src: url('Bastliga One.ttf') format('truetype');
       font-weight: normal;
       font-style: normal;
       font-display: block;
     }
 
     :root {
-      --white:          #FFFFFF;
-      --off-white:      #F7F5F2;
-      --grey-light:     #EFEFED;
-      --grey-mid:       #D4D4D4;
-      --silver:         #C0C0C0;
-      --silver-bright:  #E8E8E8;
-      --silver-deep:    #8A8A8A;
-      --black:          #0A0A0A;
-      --charcoal:       #1C1C1C;
-      --border-subtle:  rgba(192, 192, 192, 0.38);
-      --border-strong:  rgba(28, 28, 28, 0.14);
-      --shadow-luxury:  0 24px 64px rgba(10, 10, 10, 0.06), 0 2px 12px rgba(10, 10, 10, 0.03);
-      --ease:           cubic-bezier(0.16, 1, 0.3, 1);
+      --white: #FFFFFF;
+      --off-white: #F7F5F2;
+      --grey-light: #EFEFED;
+      --silver: #C0C0C0;
+      --silver-bright: #DCDCDC;
+      --silver-deep: #8A8A8A;
+      --charcoal: #1C1C1C;
+      --black: #0A0A0A;
+      --border-subtle: rgba(192, 192, 192, 0.36);
+      --border-strong: rgba(28, 28, 28, 0.16);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --shadow-luxury: 0 24px 64px rgba(10, 10, 10, 0.08), 0 2px 10px rgba(10, 10, 10, 0.03);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after {
@@ -47,23 +52,18 @@
 
     html {
       scroll-behavior: smooth;
-      font-size: 16px;
+      background: #ECEAE6;
+      color: var(--charcoal);
+      font-family: 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
     body {
-      background-color: var(--off-white);
+      background: linear-gradient(180deg, #F4F2EE 0%, #ECEAE6 100%);
       color: var(--charcoal);
-      font-family: 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-weight: 300;
-      line-height: 1.62;
-      overflow-x: hidden;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
+      line-height: 1.55;
+      min-height: 100vh;
     }
 
     a {
@@ -74,60 +74,58 @@
     button {
       font-family: inherit;
       cursor: pointer;
-      background: none;
       border: none;
+      background: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
     }
 
     /* ═══════════════════════════════════════════════════════════
-       WEB-ONLY UTILITY CHROME (Marquee + Floating Nav Toolbar)
-       Hidden automatically in Print / Landscape PDF export
+       WEB-ONLY: BRAND MARQUEE & STICKY GLASSMORPHIC TOPBAR
        ═══════════════════════════════════════════════════════════ */
     .web-marquee {
-      height: 40px;
-      background: var(--off-white);
-      border-bottom: 1px solid var(--border-subtle);
+      width: 100%;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      position: relative;
-      z-index: 40;
+      background: var(--white);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 9px 0;
+      user-select: none;
     }
 
     .marquee-track {
       display: flex;
-      white-space: nowrap;
-      will-change: transform;
-      animation: marquee-left 36s linear infinite;
-    }
-
-    .marquee-track:hover {
-      animation-play-state: paused;
+      width: max-content;
+      animation: epk-marquee 42s linear infinite;
     }
 
     .marquee-track span {
       font-family: 'Cinzel', serif;
-      font-size: 9.5px;
-      font-weight: 400;
-      letter-spacing: 0.32em;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.34em;
       text-transform: uppercase;
       color: var(--silver-deep);
-      display: inline-block;
+      white-space: nowrap;
+      padding-right: 48px;
     }
 
-    @keyframes marquee-left {
-      0%   { transform: translateX(0); }
+    @keyframes epk-marquee {
+      0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
     .epk-topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(247, 245, 242, 0.88);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 32px;
+      padding: 11px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -137,31 +135,26 @@
     .topbar-brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      flex-shrink: 0;
     }
 
     .topbar-globe {
-      width: 44px;
-      height: 44px;
+      width: 32px;
+      height: 32px;
       object-fit: contain;
-      animation: globe-spin 26s linear infinite;
-      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.08));
-      transition: transform 0.3s var(--ease);
-    }
-
-    .topbar-brand:hover .topbar-globe {
-      transform: scale(1.08);
+      animation: globe-spin 22s linear infinite;
     }
 
     @keyframes globe-spin {
       from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
+      to { transform: rotate(360deg); }
     }
 
     .topbar-title-group {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      line-height: 1.1;
     }
 
     .topbar-name {
@@ -174,60 +167,61 @@
     }
 
     .topbar-sub {
-      font-family: 'Cinzel', serif;
-      font-size: 8.5px;
-      letter-spacing: 0.26em;
+      font-size: 9px;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--silver-deep);
+      margin-top: 2px;
     }
 
     .topbar-nav {
       display: flex;
       align-items: center;
-      gap: 4px;
-      background: var(--white);
+      gap: 6px;
+      background: var(--off-white);
       border: 1px solid var(--border-subtle);
       border-radius: 999px;
-      padding: 4px;
+      padding: 4px 6px;
     }
 
     .topbar-link {
       font-family: 'Cinzel', serif;
-      font-size: 8.5px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--silver-deep);
-      padding: 7px 15px;
+      padding: 6px 13px;
       border-radius: 999px;
       transition: all 0.25s var(--ease);
     }
 
     .topbar-link:hover,
     .topbar-link.is-active {
-      background: var(--charcoal);
-      color: var(--white);
+      color: var(--black);
+      background: var(--white);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .btn-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-family: 'Cinzel', serif;
       font-size: 9px;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      transition: all 0.3s var(--ease);
+      transition: all 0.28s var(--ease);
       white-space: nowrap;
     }
 
@@ -355,9 +349,9 @@
 
     .eyebrow {
       font-family: 'Cinzel', serif;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 700;
-      letter-spacing: 0.34em;
+      letter-spacing: 0.32em;
       text-transform: uppercase;
       color: var(--silver-deep);
       display: inline-block;
@@ -372,13 +366,17 @@
     }
 
     /* ═══════════════════════════════════════════════════════════
-       PAGE 01 / 04 — COVER SPREAD (APPROVED)
+       PAGE 01 / 04 — COVER SPREAD
+       Cover Right Photo: Swapped to Portrait 01 (Flash Jacket)
        ═══════════════════════════════════════════════════════════ */
     .cover-grid {
       width: 100%;
       height: 100%;
+      min-height: 0;
+      overflow: hidden;
       display: grid;
       grid-template-columns: 56% 44%;
+      grid-template-rows: minmax(0, 1fr);
     }
 
     .cover-left {
@@ -389,6 +387,8 @@
       background: linear-gradient(135deg, #FFFFFF 0%, #FAF9F7 100%);
       border-right: 1px solid var(--border-subtle);
       position: relative;
+      min-height: 0;
+      overflow: hidden;
     }
 
     .cover-top-row {
@@ -511,21 +511,24 @@
     .cover-right {
       position: relative;
       height: 100%;
+      min-height: 0;
       overflow: hidden;
       background: var(--grey-light);
     }
 
     .cover-right img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 54% 28%;
+      object-position: 50% 18%;
     }
 
     .cover-photo-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(10,10,10,0.62) 0%, rgba(10,10,10,0.16) 24%, rgba(255,255,255,0) 50%);
+      background: linear-gradient(to top, rgba(10,10,10,0.68) 0%, rgba(10,10,10,0.18) 24%, rgba(255,255,255,0) 50%);
       pointer-events: none;
     }
 
@@ -549,112 +552,204 @@
     }
 
     /* ═══════════════════════════════════════════════════════════
-       PAGE 02 / 04 — SOUND & PROFILE (Full-Height Editorial Photo)
-       Gives Portrait 01 generous full-bleed room like the previous draft
+       PAGE 02 / 04 — ARTIST PROFILE & THE SOUND
+       Left (30%): Full-Height Water Editorial Portrait
+       Center (34%): Stacked Biography + Artist Facts Table
+       Right (36%): 4-Craft Pillar Grid + Private Listening Vault + DSP Rollout
        ═══════════════════════════════════════════════════════════ */
-    .sound-spread-grid {
+    .profile-sound-grid {
       width: 100%;
       height: 100%;
+      min-height: 0;
+      overflow: hidden;
       display: grid;
-      grid-template-columns: 36% 64%;
+      grid-template-columns: 30% 34% 36%;
+      grid-template-rows: minmax(0, 1fr);
     }
 
-    .sound-photo-col {
+    .ps-photo-col {
       position: relative;
       height: 100%;
+      min-height: 0;
       border-right: 1px solid var(--border-subtle);
       overflow: hidden;
       background: var(--grey-light);
     }
 
-    .sound-photo-col img {
+    .ps-photo-col img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 18%;
+      object-position: 50% 22%;
     }
 
-    .sound-content-col {
-      padding: 28px 42px 26px;
+    /* Center Column: Restored Biography (Stacked) + Facts Dossier */
+    .ps-bio-col {
+      padding: 22px 26px 20px;
+      border-right: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 12px;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      background: var(--white);
     }
 
-    .sound-header-bar {
+    .bio-header-block {
       display: flex;
-      align-items: flex-end;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bio-title {
+      font-size: clamp(23px, 2.2vw, 30px);
+      line-height: 1.06;
+    }
+
+    .bio-paragraphs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 11px;
+      line-height: 1.56;
+      color: #323232;
+    }
+
+    .bio-paragraphs strong {
+      color: var(--black);
+      font-weight: 600;
+    }
+
+    .facts-dossier {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 10px;
+      flex-shrink: 0;
+    }
+
+    .facts-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .facts-table tr {
+      border-bottom: 1px solid rgba(192, 192, 192, 0.24);
+    }
+
+    .facts-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .facts-table th {
+      font-family: 'Cinzel', serif;
+      font-size: 7px;
+      font-weight: 600;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--silver-deep);
+      text-align: left;
+      padding: 6px 10px 6px 0;
+      width: 39%;
+      vertical-align: top;
+    }
+
+    .facts-table td {
+      font-size: 10.6px;
+      font-weight: 500;
+      color: var(--black);
+      padding: 6px 0;
+      line-height: 1.35;
+    }
+
+    /* Right Column: 4-Craft Pillar Card + Private Listening Vault + Streaming Strip */
+    .ps-sound-col {
+      padding: 18px 24px 18px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF9F7 100%);
+      display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 12px;
+      gap: 10px;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
     }
 
-    .sound-header-bar h2 {
-      font-size: clamp(28px, 2.7vw, 38px);
-      margin-top: 4px;
+    .craft-4grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
-    .sound-meta-stack {
-      text-align: right;
+    .craft-pillar-card {
+      background: var(--white);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 3px;
     }
 
-    .sound-meta-main {
+    .pillar-num {
       font-family: 'Cinzel', serif;
-      font-size: 8px;
+      font-size: 6.8px;
       font-weight: 600;
       letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--charcoal);
-    }
-
-    .sound-meta-sub {
-      font-family: 'Cinzel', serif;
-      font-size: 7.5px;
-      letter-spacing: 0.20em;
       text-transform: uppercase;
       color: var(--silver-deep);
     }
 
-    /* Spacious Private Listening Vault Card */
+    .pillar-title {
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    .pillar-desc {
+      font-size: 9.4px;
+      line-height: 1.42;
+      color: #484848;
+    }
+
+    /* Compact Luxury Private Listening Vault */
     .listening-vault-card {
       background: var(--off-white);
       border: 1px solid var(--border-subtle);
-      padding: 22px 26px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      flex: 1;
+      gap: 9px;
     }
 
     .vault-top-tag {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 10px;
+      padding-bottom: 6px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .vault-status {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       font-family: 'Cinzel', serif;
-      font-size: 8.5px;
+      font-size: 7.5px;
       font-weight: 700;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--charcoal);
     }
 
     .live-dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: #1C1C1C;
     }
@@ -662,37 +757,36 @@
     .vault-visual-row {
       display: flex;
       align-items: center;
-      gap: 24px;
-      margin: auto 0;
+      gap: 14px;
     }
 
     .vinyl-sleeve-wrap {
       position: relative;
-      width: 146px;
-      height: 116px;
+      width: 82px;
+      height: 64px;
       flex-shrink: 0;
     }
 
     .vinyl-disc {
       position: absolute;
-      top: 5px;
-      right: 2px;
-      width: 106px;
-      height: 106px;
+      top: 3px;
+      right: 1px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       background:
         radial-gradient(circle at center, #FFFFFF 0 11%, #C0C0C0 11% 14%, #1A1A1A 14% 28%, #0E0E0E 29% 30%, #1C1C1C 31% 45%, #111111 46% 47%, #1E1E1E 48% 66%, #0D0D0D 67% 100%);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.16);
     }
 
     .vinyl-sleeve {
       position: relative;
       z-index: 2;
-      width: 116px;
-      height: 116px;
+      width: 64px;
+      height: 64px;
       background: var(--white);
       border: 1px solid rgba(28,28,28,0.15);
-      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
       overflow: hidden;
     }
 
@@ -705,35 +799,34 @@
 
     .vinyl-sleeve .vinyl-sleeve-crest {
       position: absolute;
-      bottom: 6px;
-      left: 6px;
-      width: 24px;
+      bottom: 4px;
+      left: 4px;
+      width: 16px;
       height: auto;
       background: rgba(255,255,255,0.92);
-      padding: 2px 3px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+      padding: 1px 2px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.18);
     }
 
     .vault-copy h3 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 25px;
-      font-weight: 500;
+      font-size: 17px;
+      font-weight: 600;
       line-height: 1.1;
       color: var(--black);
-      margin-bottom: 6px;
+      margin-bottom: 3px;
     }
 
     .vault-copy p {
-      font-size: 12px;
-      line-height: 1.6;
+      font-size: 9.8px;
+      line-height: 1.44;
       color: #424242;
-      max-width: 96%;
     }
 
     .vault-actions-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 7px;
     }
 
     .vault-cta-btn {
@@ -741,35 +834,34 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 13px 18px;
+      padding: 9px 13px;
       background: var(--charcoal);
       color: var(--white);
       font-family: 'Cinzel', serif;
-      font-size: 9.5px;
+      font-size: 8px;
       font-weight: 600;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.20em;
       text-transform: uppercase;
       transition: all 0.25s var(--ease);
     }
 
     .vault-cta-btn:hover {
       background: var(--black);
-      transform: translateY(-1px);
     }
 
     .vault-sublinks {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 7px;
     }
 
     .sublink-box {
       background: var(--white);
       border: 1px solid var(--border-subtle);
-      padding: 10px 14px;
+      padding: 7px 10px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
       transition: border-color 0.25s var(--ease);
     }
 
@@ -779,15 +871,15 @@
 
     .sublink-kicker {
       font-family: 'Cinzel', serif;
-      font-size: 7.5px;
+      font-size: 6.5px;
       font-weight: 600;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--silver-deep);
     }
 
     .sublink-val {
-      font-size: 11.5px;
+      font-size: 10.2px;
       font-weight: 600;
       color: var(--black);
       display: flex;
@@ -799,10 +891,11 @@
     .dsp-strip {
       background: var(--white);
       border: 1px solid var(--border-subtle);
-      padding: 14px 18px;
+      padding: 9px 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .dsp-strip-head {
@@ -813,9 +906,9 @@
 
     .dsp-strip-label {
       font-family: 'Cinzel', serif;
-      font-size: 8px;
+      font-size: 7px;
       font-weight: 700;
-      letter-spacing: 0.26em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--charcoal);
     }
@@ -823,29 +916,29 @@
     .dsp-badges {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 5px;
     }
 
     .dsp-badge {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      padding: 8px 11px;
+      gap: 1px;
+      padding: 6px 7px;
       background: var(--off-white);
       border: 1px solid var(--border-subtle);
       font-family: 'Cinzel', serif;
-      font-size: 8px;
+      font-size: 6.8px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.10em;
       text-transform: uppercase;
       color: var(--charcoal);
     }
 
     .dsp-badge small {
       font-family: 'Raleway', sans-serif;
-      font-size: 8.5px;
+      font-size: 7.5px;
       font-weight: 500;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.02em;
       color: var(--silver-deep);
     }
 
@@ -860,17 +953,48 @@
     }
 
     /* ═══════════════════════════════════════════════════════════
-       PAGE 03 / 04 — DYNASTY DNA, FLAGSHIP STAGE & COLLABORATIONS
-       Clean 2-Column Breathable Spread (All requested cards removed)
+       PAGE 03 / 04 — DYNASTY DNA, FLAGSHIP STAGE & EDITORIAL VISUALS
+       Left (25%): Full-Height Arch Full-Body Portrait (Portrait 04)
+       Right (75%): Dynasty DNA + Cotton Fest 2023 + Leather Portrait (05) + Collaborations
        ═══════════════════════════════════════════════════════════ */
+    .dna-visual-spread {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 25% 75%;
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    .dna-hero-photo {
+      position: relative;
+      height: 100%;
+      min-height: 0;
+      border-right: 1px solid var(--border-subtle);
+      overflow: hidden;
+      background: var(--grey-light);
+    }
+
+    .dna-hero-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 56%;
+    }
+
     .dna-stage-layout {
       width: 100%;
       height: 100%;
-      padding: 28px 42px 24px;
+      min-height: 0;
+      overflow: hidden;
+      padding: 22px 30px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 14px;
     }
 
     .spread-head {
@@ -878,50 +1002,53 @@
       align-items: flex-end;
       justify-content: space-between;
       border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 12px;
+      padding-bottom: 10px;
+      flex-shrink: 0;
     }
 
     .spread-head h2 {
-      font-size: clamp(28px, 2.7vw, 38px);
-      margin-top: 4px;
+      font-size: clamp(24px, 2.3vw, 32px);
+      margin-top: 3px;
     }
 
     .spread-head-note {
       font-family: 'Cinzel', serif;
-      font-size: 8.5px;
+      font-size: 7.5px;
       font-weight: 600;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--silver-deep);
       text-align: right;
     }
 
     .dna-stage-grid {
-      flex: 1;
+      flex: 1 1 0;
       min-height: 0;
       display: grid;
-      grid-template-columns: 58% 42%;
-      gap: 26px;
-      align-items: stretch;
+      grid-template-columns: 52% 48%;
+      grid-template-rows: minmax(0, 1fr);
+      gap: 18px;
+      overflow: hidden;
     }
 
     .dna-left-col {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       min-height: 0;
+      overflow: hidden;
     }
 
     .dna-top-split {
       display: grid;
-      grid-template-columns: 54% 46%;
-      gap: 14px;
+      grid-template-columns: 50% 50%;
+      gap: 12px;
     }
 
     .dna-panel {
       border: 1px solid var(--border-subtle);
       background: var(--white);
-      padding: 18px 20px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
     }
@@ -931,20 +1058,21 @@
     }
 
     .dna-panel--grow {
-      flex: 1;
+      flex: 1 1 0;
+      min-height: 0;
       justify-content: space-between;
     }
 
     .panel-kicker {
       font-family: 'Cinzel', serif;
-      font-size: 8.5px;
+      font-size: 7.5px;
       font-weight: 700;
-      letter-spacing: 0.26em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--silver-deep);
-      padding-bottom: 9px;
+      padding-bottom: 7px;
       border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -957,15 +1085,15 @@
     .influence-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4px 16px;
+      gap: 2px 10px;
       list-style: none;
     }
 
     .influence-2col li {
       display: flex;
       align-items: baseline;
-      gap: 8px;
-      padding: 8px 0;
+      gap: 6px;
+      padding: 6.5px 0;
       border-bottom: 1px solid rgba(192, 192, 192, 0.24);
     }
 
@@ -975,48 +1103,50 @@
 
     .inf-num {
       font-family: 'Cinzel', serif;
-      font-size: 8px;
+      font-size: 7px;
       color: var(--silver-deep);
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
     }
 
     .inf-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 19px;
+      font-size: 15.5px;
       font-weight: 600;
       color: var(--black);
       line-height: 1.1;
+      white-space: nowrap;
     }
 
     .prod-stack {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
       flex: 1;
     }
 
     .prod-row-card {
       background: var(--off-white);
       border: 1px solid var(--border-subtle);
-      padding: 9px 14px;
+      padding: 7px 10px;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 10px;
+      gap: 6px;
     }
 
     .prod-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 18px;
+      font-size: 14.5px;
       font-weight: 600;
       color: var(--black);
+      white-space: nowrap;
     }
 
     .prod-sub {
       font-family: 'Cinzel', serif;
-      font-size: 7px;
-      letter-spacing: 0.16em;
+      font-size: 6.5px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--silver-deep);
       text-align: right;
@@ -1031,22 +1161,22 @@
 
     .genre-row {
       display: grid;
-      grid-template-columns: 138px 1fr 44px;
+      grid-template-columns: 118px 1fr 38px;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .genre-name {
       font-family: 'Cinzel', serif;
-      font-size: 8.5px;
+      font-size: 7.5px;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--charcoal);
     }
 
     .genre-track {
-      height: 6px;
+      height: 5.5px;
       background: rgba(192, 192, 192, 0.34);
     }
 
@@ -1057,16 +1187,27 @@
 
     .genre-pct {
       font-family: 'Cinzel', serif;
-      font-size: 7.5px;
+      font-size: 7px;
       color: var(--silver-deep);
       text-align: right;
     }
 
-    /* Right Column: Flagship Performance (Cotton Fest 2023) + Collaborations (Text) */
+    /* Right Column on Page 3: Cotton Fest 2023 + Leather Editorial Plate + Collaborations */
     .stage-right-col {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .stage-top-split {
+      display: grid;
+      grid-template-columns: 56% 44%;
+      grid-template-rows: minmax(0, 1fr);
+      gap: 12px;
+      height: 244px;
+      flex-shrink: 0;
       min-height: 0;
     }
 
@@ -1074,90 +1215,117 @@
       background: var(--off-white);
       border: 1px solid var(--border-subtle);
       border-left: 3px solid var(--charcoal);
-      padding: 24px 26px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      overflow: hidden;
     }
 
     .cf-eyebrow {
       font-family: 'Cinzel', serif;
-      font-size: 8px;
+      font-size: 7px;
       font-weight: 700;
-      letter-spacing: 0.30em;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--silver-deep);
-      margin-bottom: 8px;
+      margin-bottom: 5px;
       display: block;
     }
 
     .cf-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 40px;
+      font-size: 27px;
       font-weight: 500;
-      line-height: 1;
+      line-height: 1.04;
       color: var(--black);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      white-space: nowrap;
     }
 
     .cf-sub {
       font-family: 'Cinzel', serif;
-      font-size: 8.5px;
+      font-size: 7px;
       font-weight: 600;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--charcoal);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       display: block;
+      line-height: 1.4;
     }
 
     .cf-desc {
-      font-size: 12px;
-      line-height: 1.65;
+      font-size: 10.6px;
+      line-height: 1.54;
       color: #3A3A3A;
     }
 
+    .editorial-plate-frame {
+      position: relative;
+      height: 100%;
+      min-height: 0;
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      background: var(--grey-light);
+    }
+
+    .editorial-plate-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 48% 16%;
+    }
+
     .collab-text-card {
-      flex: 1;
+      flex: 1 1 0;
+      min-height: 0;
       border: 1px solid var(--border-subtle);
       background: var(--white);
-      padding: 22px 26px;
+      padding: 16px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow: hidden;
     }
 
     .collab-text-card h3 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
+      font-size: 23px;
       font-weight: 500;
       color: var(--black);
-      margin-top: 6px;
-      margin-bottom: 12px;
-      line-height: 1.1;
+      margin-top: 4px;
+      margin-bottom: 8px;
+      line-height: 1.08;
     }
 
     .collab-paragraphs {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      font-size: 12.2px;
-      line-height: 1.65;
+      gap: 8px;
+      font-size: 11px;
+      line-height: 1.56;
       color: #333333;
     }
 
     .collab-foot-note {
-      margin-top: 14px;
-      padding-top: 10px;
+      margin-top: 8px;
+      padding-top: 8px;
       border-top: 1px dashed rgba(192, 192, 192, 0.55);
       font-family: 'Cinzel', serif;
-      font-size: 7.5px;
-      letter-spacing: 0.20em;
+      font-size: 7px;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--silver-deep);
     }
 
     /* ═══════════════════════════════════════════════════════════
-       PAGE 04 / 04 — REARRANGED CONTACT & DOWNLOADABLES SPREAD
-       Left: Luxury Brand Visual + Signature
-       Right: Bookings/Contacts + Official Channels + Side-by-Side Compact Downloadables
+       PAGE 04 / 04 — CONTACT & DOWNLOADABLES SPREAD
+       Left: Globe, Crest, Downloadables Badge, Blazer Portrait (06) & Signature
+       Right: Bookings/Contacts + Official Channels + Compact Side-by-Side Downloadables
        ═══════════════════════════════════════════════════════════ */
     .contact-layout {
       width: 100%;
@@ -1169,7 +1337,6 @@
       grid-template-rows: minmax(0, 1fr);
     }
 
-    /* Left Half: Brand Lockup, Clean Silver-Mono Portrait & Signature */
     .contact-brand-col {
       background: var(--off-white);
       border-right: 1px solid var(--border-subtle);
@@ -1225,7 +1392,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 62%;
+      object-position: 50% 14%;
     }
 
     .signature-signoff {
@@ -1251,7 +1418,6 @@
       margin: 0 auto;
     }
 
-    /* Right Half: Bookings, Contacts, Social Bar + Compact Side-by-Side Downloadables Underneath */
     .contact-details-col {
       padding: 24px 40px 22px;
       display: flex;
@@ -1327,7 +1493,6 @@
       flex-shrink: 0;
     }
 
-    /* Official Magnification-Style Social Dock */
     .epk-social-dock {
       display: inline-flex;
       align-items: center;
@@ -1370,7 +1535,6 @@
       flex-shrink: 0;
     }
 
-    /* Compact Side-by-Side Downloadables Directly Underneath the Social Bar */
     .downloads-inline-wrap {
       display: flex;
       flex-direction: column;
@@ -1500,30 +1664,36 @@
         aspect-ratio: auto;
         min-height: 0;
       }
+      .slide-body {
+        overflow: visible;
+      }
       .cover-grid,
-      .sound-spread-grid,
+      .profile-sound-grid,
+      .dna-visual-spread,
       .dna-stage-grid,
       .dna-top-split,
+      .stage-top-split,
       .contact-layout {
         grid-template-columns: 1fr;
         grid-template-rows: auto;
         height: auto;
         overflow: visible;
       }
-      .slide-body {
-        overflow: visible;
-      }
+      .ps-bio-col,
+      .ps-sound-col,
+      .dna-stage-layout,
       .contact-brand-col,
       .contact-details-col {
         height: auto;
         overflow: visible;
       }
-      .cover-left, .sound-photo-col, .contact-brand-col {
+      .cover-left, .ps-photo-col, .ps-bio-col, .dna-hero-photo, .contact-brand-col {
         border-right: none;
         border-bottom: 1px solid var(--border-subtle);
       }
-      .cover-right, .sound-photo-col { height: 420px; }
-      .contact-visual-frame { flex: none; height: 280px; }
+      .cover-right, .ps-photo-col, .dna-hero-photo { height: 420px; }
+      .editorial-plate-frame { height: 320px; }
+      .contact-visual-frame { flex: none; height: 320px; }
       .dsp-badges { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -1532,10 +1702,10 @@
       .topbar-title-group { display: none; }
       .epk-deck { padding: 18px 12px 60px; gap: 24px; }
       .slide-chrome-top, .slide-chrome-bottom { padding: 0 18px; }
-      .cover-left, .sound-content-col, .dna-stage-layout, .contact-brand-col, .contact-details-col {
+      .cover-left, .ps-bio-col, .ps-sound-col, .dna-stage-layout, .contact-brand-col, .contact-details-col {
         padding: 20px 18px;
       }
-      .downloads-side-by-side, .vault-sublinks, .cover-meta-footer, .influence-2col {
+      .craft-4grid, .downloads-side-by-side, .vault-sublinks, .cover-meta-footer, .influence-2col {
         grid-template-columns: 1fr;
       }
       .vault-visual-row { flex-direction: column; align-items: flex-start; }
@@ -1624,7 +1794,7 @@
 
     <nav class="topbar-nav" aria-label="EPK Slide Navigation">
       <a href="#slide-01" class="topbar-link is-active">01 Cover</a>
-      <a href="#slide-02" class="topbar-link">02 Sound</a>
+      <a href="#slide-02" class="topbar-link">02 Profile &amp; Sound</a>
       <a href="#slide-03" class="topbar-link">03 Dynasty DNA</a>
       <a href="#slide-04" class="topbar-link">04 Contact</a>
     </nav>
@@ -1645,7 +1815,7 @@
   <main class="epk-deck">
 
     <!-- ═══════════════════════════════════════════════════════
-         PAGE 01 / 04 — COVER
+         PAGE 01 / 04 — COVER (Editorial Jacket Portrait on Right)
          ═══════════════════════════════════════════════════════ -->
     <section class="epk-slide" id="slide-01" aria-label="Cover — Son Dynasty">
       <img src="assets/press/Msangambe_Dragon_Crest_Dark_Transparent.png" alt="" class="slide-watermark" aria-hidden="true">
@@ -1701,9 +1871,9 @@
             </div>
           </div>
 
-          <!-- Right Full-Bleed Editorial Portrait -->
+          <!-- Right Full-Bleed Editorial Cover Portrait (Moved from previous Page 2) -->
           <div class="cover-right">
-            <img src="assets/press/Msangambe_Press_Portrait_02_Outdoor.jpg" alt="Son Dynasty — Msangambe Sigudla">
+            <img src="assets/press/Msangambe_Press_Portrait_01_Editorial.jpg" alt="Son Dynasty — Msangambe Sigudla">
             <div class="cover-photo-overlay"></div>
             <div class="cover-photo-caption">
               <span>Msangambe Khanya Nkanyezi Sigudla</span>
@@ -1721,42 +1891,112 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════
-         PAGE 02 / 04 — SOUND & MUSIC (Generous Portrait + Listening Hub)
+         PAGE 02 / 04 — ARTIST PROFILE & THE SOUND
+         Left: Water Editorial Portrait | Center: Stacked Bio + Facts | Right: 4-Craft Grid + Vault + Rollout
          ═══════════════════════════════════════════════════════ -->
-    <section class="epk-slide" id="slide-02" aria-label="Sound & Music — Son Dynasty">
+    <section class="epk-slide" id="slide-02" aria-label="Artist Profile & The Sound — Son Dynasty">
       <img src="assets/press/Msangambe_Dragon_Crest_Dark_Transparent.png" alt="" class="slide-watermark" aria-hidden="true">
 
       <div class="slide-chrome-top">
         <span class="chrome-ticker">MSANGAMBE SIGUDLA &nbsp;&middot;&nbsp; SON DYNASTY &nbsp;&middot;&nbsp; SOUTH AFRICA</span>
-        <span class="chrome-index">THE SOUND &nbsp;/&nbsp; 02</span>
+        <span class="chrome-index">ARTIST PROFILE &amp; SOUND &nbsp;/&nbsp; 02</span>
       </div>
 
       <div class="slide-body">
-        <div class="sound-spread-grid">
+        <div class="profile-sound-grid">
 
-          <!-- Left Full-Height Editorial Portrait (Generous Room Restored) -->
-          <div class="sound-photo-col">
-            <img src="assets/press/Msangambe_Press_Portrait_01_Editorial.jpg" alt="Msangambe Sigudla Editorial Portrait">
+          <!-- Left Full-Height Editorial Portrait (New Photo 01 — Water) -->
+          <div class="ps-photo-col">
+            <img src="assets/press/Msangambe_Press_Portrait_03_Water.jpg" alt="Son Dynasty — Msangambe Sigudla Editorial">
           </div>
 
-          <!-- Right Spacious Sound & Listening Hub -->
-          <div class="sound-content-col">
-            <div class="sound-header-bar">
-              <div>
-                <span class="eyebrow">Sound &amp; Music</span>
-                <h2 class="display-title">The Sound of Son Dynasty</h2>
+          <!-- Center Column: Restored Stacked Biography + Artist Facts Table -->
+          <div class="ps-bio-col">
+            <div class="bio-header-block">
+              <span class="eyebrow">Artist Profile</span>
+              <h2 class="display-title bio-title">Music-First.<br>Multidisciplinary by Instinct.</h2>
+            </div>
+
+            <div class="bio-paragraphs">
+              <p>
+                <strong>Msangambe Khanya Nkanyezi Sigudla</strong> — recording and performing artistically as <strong>Son Dynasty</strong> — is a South African creative whose primary world centers on boundary-pushing music. Working hands-on across songwriting, vocal performance, production, and DJing, he builds records engineered for both cultural impact and live stage command.
+              </p>
+              <p>
+                Beyond the booth and stage, Msangambe extends the Son Dynasty identity across editorial modelling, digital streaming, and creative direction. Every appearance, visual frame, and broadcast reinforces a cohesive, label-ready brand built to scale nationally across South Africa and internationally.
+              </p>
+            </div>
+
+            <div class="facts-dossier">
+              <table class="facts-table" aria-label="Artist Profile Facts">
+                <tr>
+                  <th>Full Name</th>
+                  <td>Msangambe Khanya Nkanyezi Sigudla</td>
+                </tr>
+                <tr>
+                  <th>Artistic Identity</th>
+                  <td>Son Dynasty</td>
+                </tr>
+                <tr>
+                  <th>Born</th>
+                  <td>12 May 2003</td>
+                </tr>
+                <tr>
+                  <th>Nationality</th>
+                  <td>South Africa</td>
+                </tr>
+                <tr>
+                  <th>Music Craft</th>
+                  <td>Songwriting &middot; Performing &middot; Production &middot; DJing</td>
+                </tr>
+                <tr>
+                  <th>Other Mediums</th>
+                  <td>Modelling &middot; Streaming &middot; Creative Direction</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right Column: 4-Craft Pillar Card (Pushed Up) + Private Listening Vault + DSP Rollout -->
+          <div class="ps-sound-col">
+            <div class="craft-4grid">
+              <div class="craft-pillar-card">
+                <span class="pillar-num">01 / Craft</span>
+                <h3 class="pillar-title">Songwriting</h3>
+                <p class="pillar-desc">
+                  Original vocal concepts, hooks, and genre-fluid song structures uniting hip-hop cadence, punk defiance, and melodic clarity.
+                </p>
               </div>
-              <div class="sound-meta-stack">
-                <span class="sound-meta-main">Born 12 May 2003 &middot; South Africa</span>
-                <span class="sound-meta-sub">Modelling &middot; Streaming &middot; Creative Direction</span>
+
+              <div class="craft-pillar-card">
+                <span class="pillar-num">02 / Stage</span>
+                <h3 class="pillar-title">Song Performing</h3>
+                <p class="pillar-desc">
+                  High-command live delivery built for major cultural stages, festival crowds, and showcases — proven on national billing.
+                </p>
+              </div>
+
+              <div class="craft-pillar-card">
+                <span class="pillar-num">03 / Studio</span>
+                <h3 class="pillar-title">Music Production</h3>
+                <p class="pillar-desc">
+                  Hands-on sonic architecture combining forward-thinking drums, textured synths, Afrofuturist pulse, and Y2K electronic edge.
+                </p>
+              </div>
+
+              <div class="craft-pillar-card">
+                <span class="pillar-num">04 / Selector</span>
+                <h3 class="pillar-title">DJing</h3>
+                <p class="pillar-desc">
+                  High-energy, taste-driven sets blending hip-hop, electronic dance, alternative punk, and underground grooves for live events.
+                </p>
               </div>
             </div>
 
-            <!-- Centerpiece Private Listening Vault -->
+            <!-- Compact Private Listening Vault -->
             <div class="listening-vault-card">
               <div class="vault-top-tag">
                 <span class="vault-status"><span class="live-dot"></span> Private Listening Vault</span>
-                <span class="eyebrow" style="font-size: 8px;">[UNTITLED] STREAM</span>
+                <span class="eyebrow" style="font-size: 7px;">[UNTITLED] STREAM</span>
               </div>
 
               <div class="vault-visual-row">
@@ -1768,9 +2008,9 @@
                   </div>
                 </div>
                 <div class="vault-copy">
-                  <h3>Son Dynasty &mdash; Curated Listening Preview</h3>
+                  <h3>Son Dynasty &mdash; Listening Preview</h3>
                   <p>
-                    Direct private access to Msangambe’s music project via <strong>[untitled]</strong>, curated for record labels, booking agents, and creative collaborators.
+                    Direct private access via <strong>[untitled]</strong>, curated for labels, booking agents, and creative collaborators.
                   </p>
                 </div>
               </div>
@@ -1783,7 +2023,7 @@
 
                 <div class="vault-sublinks">
                   <a href="https://www.youtube.com/@sondynastytv" target="_blank" rel="noopener noreferrer" class="sublink-box">
-                    <span class="sublink-kicker">YouTube Channel &amp; New Mix</span>
+                    <span class="sublink-kicker">YouTube &amp; New Mix</span>
                     <span class="sublink-val"><span>@sondynastytv</span><span>&#8599;</span></span>
                   </a>
                   <a href="https://msangambe.com" target="_blank" rel="noopener noreferrer" class="sublink-box">
@@ -1794,11 +2034,11 @@
               </div>
             </div>
 
-            <!-- Clean Streaming Rollout Strip -->
+            <!-- Compact Streaming Rollout Strip -->
             <div class="dsp-strip">
               <div class="dsp-strip-head">
                 <span class="dsp-strip-label">Streaming &amp; Platform Rollout</span>
-                <span class="eyebrow" style="font-size: 7.5px;">Official Distribution</span>
+                <span class="eyebrow" style="font-size: 6.5px;">Distribution</span>
               </div>
               <div class="dsp-badges">
                 <a href="https://www.youtube.com/@sondynastytv" target="_blank" rel="noopener noreferrer" class="dsp-badge dsp-badge--live">
@@ -1831,7 +2071,8 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════
-         PAGE 03 / 04 — DYNASTY DNA, FLAGSHIP STAGE & COLLABORATIONS
+         PAGE 03 / 04 — DYNASTY DNA, STAGE & EDITORIAL VISUALS
+         Left: Full-Body Arch Portrait (04) | Right: DNA + Cotton Fest + Leather Portrait (05) + Collaborations
          ═══════════════════════════════════════════════════════ -->
     <section class="epk-slide" id="slide-03" aria-label="Dynasty DNA, Stage & Collaborations">
       <img src="assets/press/Msangambe_Dragon_Crest_Dark_Transparent.png" alt="" class="slide-watermark" aria-hidden="true">
@@ -1842,114 +2083,131 @@
       </div>
 
       <div class="slide-body">
-        <div class="dna-stage-layout">
+        <div class="dna-visual-spread">
 
-          <div class="spread-head">
-            <div>
-              <span class="eyebrow">Dynasty DNA</span>
-              <h2 class="display-title">Production, Genre Influences &amp; Stage</h2>
-            </div>
-            <div class="spread-head-note">
-              AFROFUTURISM &middot; PUNK &middot; Y2K &middot; HIP-HOP &middot; ELECTRONIC DANCE
-            </div>
+          <!-- Left Full-Height Editorial Look (New Photo 02 — Full-Body Arch) -->
+          <div class="dna-hero-photo">
+            <img src="assets/press/Msangambe_Press_Portrait_04_Arch.jpg" alt="Son Dynasty Full-Body Editorial">
           </div>
 
-          <div class="dna-stage-grid">
-
-            <!-- Left Column: Sonic Influences + Production Influences + Genre Spectrum -->
-            <div class="dna-left-col">
-              <div class="dna-top-split">
-                <div class="dna-panel">
-                  <div class="panel-kicker"><strong>Sonic Influences</strong><span>01&ndash;06</span></div>
-                  <ul class="influence-2col">
-                    <li><span class="inf-num">01</span><span class="inf-name">Pharrell</span></li>
-                    <li><span class="inf-num">02</span><span class="inf-name">Kaytranada</span></li>
-                    <li><span class="inf-num">03</span><span class="inf-name">Kanye West</span></li>
-                    <li><span class="inf-num">04</span><span class="inf-name">Internet Girl</span></li>
-                    <li><span class="inf-num">05</span><span class="inf-name">Bktherula</span></li>
-                    <li><span class="inf-num">06</span><span class="inf-name">Riky Rick</span></li>
-                  </ul>
-                </div>
-
-                <div class="dna-panel">
-                  <div class="panel-kicker"><strong>Production</strong><span>Architects</span></div>
-                  <div class="prod-stack">
-                    <div class="prod-row-card">
-                      <span class="prod-name">Timbaland</span>
-                      <span class="prod-sub">Rhythm</span>
-                    </div>
-                    <div class="prod-row-card">
-                      <span class="prod-name">Daft Punk</span>
-                      <span class="prod-sub">Electronic</span>
-                    </div>
-                    <div class="prod-row-card">
-                      <span class="prod-name">Childish Gambino</span>
-                      <span class="prod-sub">Worldcraft</span>
-                    </div>
-                  </div>
-                </div>
+          <!-- Right Content Matrix: Dynasty DNA + Flagship Stage + Leather Plate + Collaborations -->
+          <div class="dna-stage-layout">
+            <div class="spread-head">
+              <div>
+                <span class="eyebrow">Dynasty DNA</span>
+                <h2 class="display-title">Production, Genre Influences &amp; Stage</h2>
               </div>
-
-              <div class="dna-panel dna-panel--tint dna-panel--grow">
-                <div class="panel-kicker"><strong>Genre &amp; Aesthetic Spectrum</strong><span>Sound Core</span></div>
-                <div class="genre-bars">
-                  <div class="genre-row">
-                    <span class="genre-name">Hip-Hop</span>
-                    <div class="genre-track"><div class="genre-fill" style="width: 96%;"></div></div>
-                    <span class="genre-pct">CORE</span>
-                  </div>
-                  <div class="genre-row">
-                    <span class="genre-name">Afrofuturism</span>
-                    <div class="genre-track"><div class="genre-fill" style="width: 92%;"></div></div>
-                    <span class="genre-pct">CORE</span>
-                  </div>
-                  <div class="genre-row">
-                    <span class="genre-name">Electronic Dance</span>
-                    <div class="genre-track"><div class="genre-fill" style="width: 86%;"></div></div>
-                    <span class="genre-pct">HIGH</span>
-                  </div>
-                  <div class="genre-row">
-                    <span class="genre-name">Punk</span>
-                    <div class="genre-track"><div class="genre-fill" style="width: 80%;"></div></div>
-                    <span class="genre-pct">EDGE</span>
-                  </div>
-                  <div class="genre-row">
-                    <span class="genre-name">Y2K</span>
-                    <div class="genre-track"><div class="genre-fill" style="width: 78%;"></div></div>
-                    <span class="genre-pct">STYLE</span>
-                  </div>
-                </div>
+              <div class="spread-head-note">
+                AFROFUTURISM &middot; PUNK &middot; Y2K &middot; HIP-HOP &middot; ELECTRONIC DANCE
               </div>
             </div>
 
-            <!-- Right Column: Flagship Performance (Cotton Fest 2023) + Collaborations (Text) -->
-            <div class="stage-right-col">
-              <div class="cottonfest-card">
-                <span class="cf-eyebrow">Flagship Live Performance</span>
-                <div class="cf-title">Cotton Fest 2023</div>
-                <span class="cf-sub">South Africa &middot; Premier Youth Culture &amp; Music Festival</span>
-                <p class="cf-desc">
-                  Msangambe’s defining live stage highlight — performing at one of South Africa’s most culturally significant music festivals, bringing commanding stage presence, audience connection, and cross-genre sound.
-                </p>
-              </div>
+            <div class="dna-stage-grid">
 
-              <div class="collab-text-card">
-                <div>
-                  <span class="eyebrow">Collaborations</span>
-                  <h3>Creative &amp; Musical Partnerships</h3>
-                  <div class="collab-paragraphs">
-                    <p>
-                      Son Dynasty is actively open to collaborations across recording, songwriting, executive production, and live performance — partnering with record labels, producers, vocalists, festival curators, and live DJ platforms.
-                    </p>
-                    <p>
-                      Beyond music, Msangambe selectively collaborates with modelling agencies, art spaces, and forward-thinking fashion brands that align with the Dynasty World aesthetic.
-                    </p>
+              <!-- Left Sub-Column: Sonic Influences + Production + Genre Spectrum -->
+              <div class="dna-left-col">
+                <div class="dna-top-split">
+                  <div class="dna-panel">
+                    <div class="panel-kicker"><strong>Sonic Influences</strong><span>01&ndash;06</span></div>
+                    <ul class="influence-2col">
+                      <li><span class="inf-num">01</span><span class="inf-name">Pharrell</span></li>
+                      <li><span class="inf-num">02</span><span class="inf-name">Kaytranada</span></li>
+                      <li><span class="inf-num">03</span><span class="inf-name">Kanye West</span></li>
+                      <li><span class="inf-num">04</span><span class="inf-name">Internet Girl</span></li>
+                      <li><span class="inf-num">05</span><span class="inf-name">Bktherula</span></li>
+                      <li><span class="inf-num">06</span><span class="inf-name">Riky Rick</span></li>
+                    </ul>
+                  </div>
+
+                  <div class="dna-panel">
+                    <div class="panel-kicker"><strong>Production</strong><span>Architects</span></div>
+                    <div class="prod-stack">
+                      <div class="prod-row-card">
+                        <span class="prod-name">Timbaland</span>
+                        <span class="prod-sub">Rhythm</span>
+                      </div>
+                      <div class="prod-row-card">
+                        <span class="prod-name">Daft Punk</span>
+                        <span class="prod-sub">Electronic</span>
+                      </div>
+                      <div class="prod-row-card">
+                        <span class="prod-name">Childish Gambino</span>
+                        <span class="prod-sub">Worldcraft</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div class="collab-foot-note">+ Curated room reserved for upcoming featured collaborators &amp; credits</div>
-              </div>
-            </div>
 
+                <div class="dna-panel dna-panel--tint dna-panel--grow">
+                  <div class="panel-kicker"><strong>Genre &amp; Aesthetic Spectrum</strong><span>Sound Core</span></div>
+                  <div class="genre-bars">
+                    <div class="genre-row">
+                      <span class="genre-name">Hip-Hop</span>
+                      <div class="genre-track"><div class="genre-fill" style="width: 96%;"></div></div>
+                      <span class="genre-pct">CORE</span>
+                    </div>
+                    <div class="genre-row">
+                      <span class="genre-name">Afrofuturism</span>
+                      <div class="genre-track"><div class="genre-fill" style="width: 92%;"></div></div>
+                      <span class="genre-pct">CORE</span>
+                    </div>
+                    <div class="genre-row">
+                      <span class="genre-name">Electronic Dance</span>
+                      <div class="genre-track"><div class="genre-fill" style="width: 86%;"></div></div>
+                      <span class="genre-pct">HIGH</span>
+                    </div>
+                    <div class="genre-row">
+                      <span class="genre-name">Punk</span>
+                      <div class="genre-track"><div class="genre-fill" style="width: 80%;"></div></div>
+                      <span class="genre-pct">EDGE</span>
+                    </div>
+                    <div class="genre-row">
+                      <span class="genre-name">Y2K</span>
+                      <div class="genre-track"><div class="genre-fill" style="width: 78%;"></div></div>
+                      <span class="genre-pct">STYLE</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Sub-Column: Cotton Fest 2023 + Leather Editorial Plate + Collaborations -->
+              <div class="stage-right-col">
+                <div class="stage-top-split">
+                  <div class="cottonfest-card">
+                    <div>
+                      <span class="cf-eyebrow">Flagship Performance</span>
+                      <div class="cf-title">Cotton Fest 2023</div>
+                      <span class="cf-sub">South Africa &middot; Youth Culture &amp; Music Festival</span>
+                    </div>
+                    <p class="cf-desc">
+                      Msangambe’s defining live highlight — bringing commanding stage presence, audience connection, and cross-genre sound to one of South Africa’s premier cultural stages.
+                    </p>
+                  </div>
+
+                  <!-- New Photo 03 — Cowboy Hat & Leather Editorial Plate -->
+                  <div class="editorial-plate-frame">
+                    <img src="assets/press/Msangambe_Press_Portrait_05_Leather.jpg" alt="Son Dynasty — Editorial Look">
+                  </div>
+                </div>
+
+                <div class="collab-text-card">
+                  <div>
+                    <span class="eyebrow">Collaborations</span>
+                    <h3>Creative &amp; Musical Partnerships</h3>
+                    <div class="collab-paragraphs">
+                      <p>
+                        Son Dynasty is actively open to collaborations across recording, songwriting, executive production, and live performance — partnering with record labels, producers, vocalists, festival curators, and live DJ platforms.
+                      </p>
+                      <p>
+                        Beyond music, Msangambe selectively collaborates with modelling agencies, art spaces, and forward-thinking fashion brands that align with the Dynasty World aesthetic.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="collab-foot-note">+ Curated room reserved for upcoming featured collaborators &amp; credits</div>
+                </div>
+              </div>
+
+            </div>
           </div>
 
         </div>
@@ -1962,33 +2220,33 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════
-         PAGE 04 / 04 — CONTACT, SOCIAL BAR & SIDE-BY-SIDE DOWNLOADABLES
-         Left: Brand Identity, Monochrome Frame & Signature
-         Right: Bookings, Contacts, Official Channels & Compact Side-by-Side Downloadables Underneath
+         PAGE 04 / 04 — CONTACT & DOWNLOADABLES
+         Left: Globe, Crest, Downloadables Badge, Blazer Portrait (06) & Signature
+         Right: Bookings, Contacts, Official Channels & Compact Side-by-Side Downloadables
          ═══════════════════════════════════════════════════════ -->
-    <section class="epk-slide" id="slide-04" aria-label="Bookings, Contacts & Downloadables">
+    <section class="epk-slide" id="slide-04" aria-label="Contact & Downloadables">
       <img src="assets/press/Msangambe_Dragon_Crest_Dark_Transparent.png" alt="" class="slide-watermark" aria-hidden="true">
 
       <div class="slide-chrome-top">
         <span class="chrome-ticker">MSANGAMBE SIGUDLA &nbsp;&middot;&nbsp; SON DYNASTY &nbsp;&middot;&nbsp; SOUTH AFRICA</span>
-        <span class="chrome-index">CONTACT &amp; PRESS KIT &nbsp;/&nbsp; 04</span>
+        <span class="chrome-index">CONTACT &amp; DOWNLOADABLES &nbsp;/&nbsp; 04</span>
       </div>
 
       <div class="slide-body">
         <div class="contact-layout">
 
-          <!-- LEFT HALF: Brand Lockup, Clean Silver-Mono Portrait & Signature -->
+          <!-- LEFT HALF: Brand Lockup, Blazer Portrait (New Photo 04) & Signature -->
           <div class="contact-brand-col">
             <div class="press-brand-lockup">
               <div class="press-brand-logos">
                 <img src="SONDYNASTY-removebg-preview.png" alt="Son Dynasty Globe" class="press-globe">
                 <img src="assets/press/Msangambe_Dragon_Crest_Dark_Transparent.png" alt="Msangambe Crest" class="press-crest">
               </div>
-              <span class="cover-badge">Approved Media Kit</span>
+              <span class="cover-badge">Downloadables</span>
             </div>
 
             <div class="contact-visual-frame">
-              <img src="assets/press/Msangambe_Press_Portrait_02_Mono.jpg" alt="Son Dynasty Editorial Portrait">
+              <img src="assets/press/Msangambe_Press_Portrait_06_Blazer.jpg" alt="Son Dynasty — Msangambe Sigudla">
             </div>
 
             <div class="signature-signoff">
