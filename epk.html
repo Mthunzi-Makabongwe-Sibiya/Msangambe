@@ -1014,11 +1014,11 @@
       background: var(--off-white);
       border: 1px solid var(--border-subtle);
       border-left: 4px solid var(--charcoal);
-      padding: 26px 28px;
+      padding: 32px 30px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      justify-content: center;
+      gap: 10px;
     }
 
     .cf-eyebrow {
@@ -1028,34 +1028,28 @@
       letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--silver-deep);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       display: block;
     }
 
     .cf-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 40px;
+      font-size: 46px;
       font-weight: 500;
       line-height: 1.02;
       color: var(--black);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .cf-sub {
       font-family: 'Cinzel', serif;
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--charcoal);
       display: block;
-      line-height: 1.45;
-    }
-
-    .cf-desc {
-      font-size: 15px;
-      line-height: 1.66;
-      color: #2E2E2E;
+      line-height: 1.5;
     }
 
     .editorial-plate-frame {
@@ -1123,15 +1117,14 @@
     .collab-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px 18px;
+      gap: 10px 22px;
       list-style: none;
     }
 
     .collab-grid li {
       display: flex;
-      align-items: baseline;
-      gap: 9px;
-      padding: 9px 0;
+      align-items: center;
+      padding: 11px 0;
       border-bottom: 1px solid rgba(192, 192, 192, 0.26);
     }
 
@@ -1139,27 +1132,12 @@
       border-bottom: none;
     }
 
-    .list-num {
-      font-family: 'Cinzel', serif;
-      font-size: 9.5px;
-      color: var(--silver-deep);
-      letter-spacing: 0.14em;
-    }
-
     .collab-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 600;
       color: var(--black);
       line-height: 1.15;
-    }
-
-    .collab-note {
-      padding-top: 12px;
-      border-top: 1px dashed rgba(192, 192, 192, 0.55);
-      font-size: 13px;
-      line-height: 1.55;
-      color: #4D4D4D;
     }
 
     /* Right Sub-Column: Featured White Genre Blocks ABOVE Compact Smaller Influences */
@@ -1189,10 +1167,9 @@
     .genre-white-block {
       background: var(--off-white);
       border: 1px solid var(--border-subtle);
-      padding: 11px 14px;
+      padding: 12px 16px;
       display: flex;
-      align-items: baseline;
-      gap: 9px;
+      align-items: center;
     }
 
     .genre-white-block--wide {
@@ -1265,17 +1242,68 @@
       background: var(--white);
     }
 
+    .contact-header-split {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
     .contact-heading {
-      font-size: 44px;
+      font-size: 42px;
       margin-top: 8px;
       margin-bottom: 10px;
     }
 
     .contact-lead {
-      font-size: 15.5px;
+      font-size: 15px;
       line-height: 1.62;
       color: #3D3D3D;
-      max-width: 96%;
+      max-width: 98%;
+    }
+
+    .contact-qr-card {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 10px 9px;
+      background: var(--off-white);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .contact-qr-card:hover {
+      border-color: var(--charcoal);
+      transform: translateY(-1px);
+    }
+
+    .contact-qr-frame {
+      width: 92px;
+      height: 92px;
+      background: var(--white);
+      border: 1px solid rgba(192, 192, 192, 0.34);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .contact-qr-label {
+      font-family: 'Cinzel', serif;
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      white-space: nowrap;
     }
 
     .contact-table {
@@ -1610,13 +1638,14 @@
         grid-template-columns: 1fr;
       }
       .vault-visual-row { flex-direction: column; align-items: flex-start; }
+      .contact-header-split { flex-direction: column; align-items: flex-start; }
     }
 
     /* ═══════════════════════════════════════════════════════════
        SEAMLESS 1-OF-1 CONTINUOUS PDF EXPORT RULES
        ═══════════════════════════════════════════════════════════ */
     @page {
-      size: 12.5in 42.15in;
+      size: 12.5in 41.10in;
       margin: 0;
     }
 
@@ -1794,15 +1823,15 @@
           <div class="profile-content-col">
             <div class="bio-header-block">
               <span class="eyebrow">01 / Artist Profile</span>
-              <h2 class="display-title bio-title">Music-First.<br>Multidisciplinary by Instinct.</h2>
+              <h2 class="display-title bio-title" style="letter-spacing: 0.04em; text-transform: uppercase; font-size: 40px; line-height: 1.08;">Welcome to<br>Dynasty World</h2>
             </div>
 
             <div class="bio-paragraphs">
               <p>
-                <strong>Msangambe Khanya Nkanyezi Sigudla</strong> — recording and performing artistically as <strong>Son Dynasty</strong> — is a South African creative whose primary world centers on boundary-pushing music. Working hands-on across songwriting, vocal performance, production, and DJing, he builds records engineered for both cultural impact and live stage command.
+                <strong>Msangambe Khanya Nkanyezi Sigudla</strong> — recording and performing artistically as <strong>Son Dynasty</strong> — is a South African creative whose primary world centers on boundary-pushing music. Working hands-on across songwriting, vocal performance, production, and DJing, he crafts a forward-thinking sound rooted in feeling, originality, and live energy.
               </p>
               <p>
-                Beyond the booth and stage, Msangambe extends the Son Dynasty identity across editorial modelling, digital streaming, and creative direction. Every appearance, visual frame, and broadcast reinforces a cohesive, label-ready brand built to scale nationally across South Africa and internationally.
+                Beyond the booth and stage, Msangambe extends the Son Dynasty identity across editorial modelling, digital streaming, and creative direction.
               </p>
             </div>
 
@@ -1860,7 +1889,7 @@
                 <span class="pillar-num">01 / Craft</span>
                 <h3 class="pillar-title">Songwriting</h3>
                 <p class="pillar-desc">
-                  Original vocal concepts, memorable hooks, and genre-fluid song structures uniting hip-hop cadence, punk defiance, and sleek melodic clarity.
+                  Sharp vocal concepts, infectious hooks, and genre-crossing writing that moves naturally between hip-hop rhythm, punk attitude, and clean melody.
                 </p>
               </div>
 
@@ -1868,7 +1897,7 @@
                 <span class="pillar-num">02 / Stage</span>
                 <h3 class="pillar-title">Song Performing</h3>
                 <p class="pillar-desc">
-                  High-command live delivery built for major cultural stages, festival crowds, and curated showcases — proven on national festival billing.
+                  Commanding, high-energy live presence tailored for festival stages, intimate showcases, and cultural moments that leave a lasting impression.
                 </p>
               </div>
 
@@ -1876,7 +1905,7 @@
                 <span class="pillar-num">03 / Studio</span>
                 <h3 class="pillar-title">Music Production</h3>
                 <p class="pillar-desc">
-                  Hands-on sonic architecture combining forward-thinking drum programming, textured synths, Afrofuturist pulse, and sharp Y2K electronic edge.
+                  Distinctive beatmaking and sound design fusing progressive drums, atmospheric synths, Afrofuturist grooves, and sleek Y2K electronic textures.
                 </p>
               </div>
 
@@ -1884,7 +1913,7 @@
                 <span class="pillar-num">04 / Selector</span>
                 <h3 class="pillar-title">DJing</h3>
                 <p class="pillar-desc">
-                  High-energy, taste-driven sets blending hip-hop, electronic dance, alternative punk, and underground grooves for club nights and brand events.
+                  Curated, crowd-moving sets weaving hip-hop, electronic dance, alternative punk, and underground cuts for club nights, festivals, and cultural events.
                 </p>
               </div>
             </div>
@@ -1990,9 +2019,6 @@
                   <div class="cf-title">Cotton Fest 2023</div>
                   <span class="cf-sub">South Africa &middot; Premier Youth Culture &amp; Music Festival</span>
                 </div>
-                <p class="cf-desc">
-                  Msangambe’s defining live stage highlight — bringing commanding stage presence, audience connection, and cross-genre sound to one of South Africa’s most culturally significant music festivals.
-                </p>
               </div>
 
               <div class="editorial-plate-frame">
@@ -2003,36 +2029,33 @@
             <!-- Row 2: Official Collaborations (Left) + Genres White Block ABOVE Compact Influences (Right) -->
             <div class="dna-bottom-split">
 
-              <!-- Official Collaborators Roster -->
+              <!-- Official Collaborators Roster (Unnumbered, Clean) -->
               <div class="collab-roster-card">
                 <div>
                   <div class="panel-kicker"><strong>Collaborations</strong><span>Collaborated With</span></div>
-                  <h3 class="collab-heading" style="margin-top: 12px; margin-bottom: 10px;">Creative &amp; Musical Partnerships</h3>
+                  <h3 class="collab-heading" style="margin-top: 14px; margin-bottom: 14px;">Creative &amp; Musical Partnerships</h3>
                   <ul class="collab-grid">
-                    <li><span class="list-num">01</span><span class="collab-name">Q2k</span></li>
-                    <li><span class="list-num">02</span><span class="collab-name">Droopie D</span></li>
-                    <li><span class="list-num">03</span><span class="collab-name">Rati&#36;upremacy</span></li>
-                    <li><span class="list-num">04</span><span class="collab-name">Cushy</span></li>
-                    <li><span class="list-num">05</span><span class="collab-name">itsMKbeats</span></li>
-                    <li><span class="list-num">06</span><span class="collab-name">SundaeBeats</span></li>
-                    <li><span class="list-num">07</span><span class="collab-name">El&ouml;him</span></li>
+                    <li><span class="collab-name">Q2k</span></li>
+                    <li><span class="collab-name">Droopie D</span></li>
+                    <li><span class="collab-name">Rati&#36;upremacy</span></li>
+                    <li><span class="collab-name">Cushy</span></li>
+                    <li><span class="collab-name">itsMKbeats</span></li>
+                    <li><span class="collab-name">SundaeBeats</span></li>
+                    <li><span class="collab-name">El&ouml;him</span></li>
                   </ul>
                 </div>
-                <p class="collab-note">
-                  Available for select recording, songwriting, executive production, live performance, and cross-medium creative partnerships.
-                </p>
               </div>
 
-              <!-- Genres in Featured Blocks ABOVE Compact Influences List -->
+              <!-- Genres in Featured Blocks (Unnumbered) ABOVE Compact Influences List -->
               <div class="genre-and-influences-col">
                 <div class="genre-white-card">
-                  <div class="panel-kicker"><strong>Genre &amp; Aesthetic Core</strong><span>01&ndash;05</span></div>
+                  <div class="panel-kicker"><strong>Genre &amp; Aesthetic Core</strong></div>
                   <ul class="genre-white-grid">
-                    <li class="genre-white-block"><span class="list-num">01</span><span class="genre-block-title">Hip-Hop</span></li>
-                    <li class="genre-white-block"><span class="list-num">02</span><span class="genre-block-title">Afrofuturism</span></li>
-                    <li class="genre-white-block genre-white-block--wide"><span class="list-num">03</span><span class="genre-block-title">Electronic Dance</span></li>
-                    <li class="genre-white-block"><span class="list-num">04</span><span class="genre-block-title">Punk</span></li>
-                    <li class="genre-white-block"><span class="list-num">05</span><span class="genre-block-title">Y2K</span></li>
+                    <li class="genre-white-block"><span class="genre-block-title">Hip-Hop</span></li>
+                    <li class="genre-white-block"><span class="genre-block-title">Afrofuturism</span></li>
+                    <li class="genre-white-block genre-white-block--wide"><span class="genre-block-title">Electronic Dance</span></li>
+                    <li class="genre-white-block"><span class="genre-block-title">Punk</span></li>
+                    <li class="genre-white-block"><span class="genre-block-title">Y2K</span></li>
                   </ul>
                 </div>
 
@@ -2064,14 +2087,23 @@
 
         <div class="contact-layout">
 
-          <!-- LEFT HALF: Bookings, Contacts, Official Channels & Side-by-Side Downloadables -->
+          <!-- LEFT HALF: Bookings, Contacts, QR Stamp, Official Channels & Side-by-Side Downloadables -->
           <div class="contact-details-col">
-            <div>
-              <span class="eyebrow">04 / Contact &amp; Downloadables</span>
-              <h2 class="display-title contact-heading">Bookings, Labels &amp; Press</h2>
-              <p class="contact-lead">
-                For record label enquiries, live performance &amp; DJ bookings, modelling, media features, and strategic collaborations.
-              </p>
+            <div class="contact-header-split">
+              <div>
+                <span class="eyebrow">04 / Contact &amp; Downloadables</span>
+                <h2 class="display-title contact-heading">Bookings, Labels &amp; Press</h2>
+                <p class="contact-lead">
+                  For record label enquiries, live performance &amp; DJ bookings, modelling, media features, and strategic collaborations.
+                </p>
+              </div>
+
+              <a href="https://view.page/2w7Qjn" target="_blank" rel="noopener noreferrer" class="contact-qr-card" title="Scan or click to open Son Dynasty Music">
+                <div class="contact-qr-frame">
+                  <img src="assets/press/Son_Dynasty_Music_QR.png" alt="Son Dynasty Music QR Code">
+                </div>
+                <span class="contact-qr-label">Scan For Music</span>
+              </a>
             </div>
 
             <table class="contact-table" aria-label="Official Contact Details">
