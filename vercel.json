@@ -1,7 +1,7 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/music", "destination": "/#sound", "statusCode": 307 }
+    { "source": "/music", "destination": "/", "statusCode": 307 }
   ],
   "rewrites": [
     { "source": "/admin", "destination": "/admin.html" },
